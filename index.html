@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kubuni is coming soon." />
+  <meta name="theme-color" content="#f4f1e9" />
+  <title>Kubuni — Coming Soon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&amp;family=Libre+Caslon+Display&amp;display=swap" rel="stylesheet" />
+  <style>
+    :root { --ink:#101010; --paper:#f5f2eb; --blue:#1672ed; --orange:#ff5b00; --yellow:#f2ef00; }
+    * { box-sizing: border-box; }
+    body { margin:0; color:var(--ink); background-color:var(--paper); background-image:radial-gradient(rgba(16,16,16,.2) .7px,transparent .7px); background-size:7px 7px; font-family:"DM Sans",sans-serif; }
+    .hero { position:relative; display:flex; min-height:100svh; flex-direction:column; justify-content:space-between; overflow:hidden; padding:clamp(28px,4vw,58px); }
+    .brand { position:relative; z-index:2; margin:0; font-size:clamp(1.6rem,2.7vw,2.6rem); font-weight:700; letter-spacing:-.08em; }
+    .brand span { color:var(--orange); }
+    .content { position:relative; z-index:2; margin-block:auto; padding-block:8vh; }
+    .eyebrow { margin:0 0 20px; font-size:clamp(.72rem,1vw,.85rem); font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
+    h1 { max-width:1100px; margin:0; font-family:"Libre Caslon Display",serif; font-size:clamp(5rem,15vw,13.5rem); font-weight:400; line-height:.78; letter-spacing:-.07em; }
+    h1 span { position:relative; display:inline-block; }
+    h1 span::after { content:""; position:absolute; z-index:-1; right:-4%; bottom:-3%; left:-1%; height:28%; background:var(--yellow); transform:rotate(-2deg); }
+    .footer { position:relative; z-index:2; display:flex; align-items:end; justify-content:space-between; gap:24px; font-size:clamp(.72rem,1vw,.86rem); font-weight:700; letter-spacing:.11em; text-transform:uppercase; }
+    .more-button { border:0; padding:0; color:inherit; background:none; font:inherit; letter-spacing:inherit; text-transform:inherit; cursor:pointer; border-bottom:2px solid var(--ink); }
+    .more-button:hover, .more-button:focus-visible { color:var(--blue); border-color:var(--blue); outline:none; }
+    dialog { width:min(680px,calc(100% - 28px)); max-height:calc(100svh - 28px); margin:auto 14px 14px auto; padding:0; color:var(--paper); background:var(--ink); border:0; }
+    dialog::backdrop { background:rgba(16,16,16,.58); backdrop-filter:blur(4px); }
+    .panel { padding:clamp(28px,5vw,56px); }
+    .panel-head { display:flex; align-items:start; justify-content:space-between; gap:20px; margin-bottom:30px; }
+    .panel h2 { max-width:470px; margin:0; font-family:"Libre Caslon Display",serif; font-size:clamp(2rem,5vw,3.7rem); font-weight:400; line-height:1; letter-spacing:-.04em; }
+    .close { display:grid; flex:0 0 42px; width:42px; height:42px; place-items:center; color:var(--paper); background:transparent; border:1px solid rgba(245,242,235,.45); border-radius:50%; font-size:1.5rem; cursor:pointer; }
+    .close:hover, .close:focus-visible { color:var(--ink); background:var(--yellow); border-color:var(--yellow); outline:none; }
+    .links { display:grid; border-top:1px solid rgba(245,242,235,.3); }
+    .links a { display:grid; grid-template-columns:30px 1fr auto; gap:12px; align-items:center; padding:15px 0; color:inherit; border-bottom:1px solid rgba(245,242,235,.3); text-decoration:none; }
+    .links a:hover, .links a:focus-visible { color:var(--yellow); outline:none; }
+    .links small { opacity:.55; font-size:.65rem; }
+    .links span { font-size:clamp(.82rem,1.7vw,1rem); line-height:1.35; }
+    .links b { font-size:1.1rem; }
+    .brush { position:absolute; filter:url("#rough"); }
+    .blue { top:27%; right:-8%; width:53%; height:23%; background:var(--blue); transform:rotate(-7deg); }
+    .orange { bottom:4%; left:-8%; width:48%; height:18%; background:var(--orange); transform:rotate(6deg); }
+    @media (max-width:600px) {
+      .content { padding-block:12vh; }
+      h1 { font-size:clamp(4.7rem,25vw,8rem); line-height:.82; }
+      .blue { top:31%; width:80%; height:18%; }
+      .orange { bottom:8%; width:75%; height:14%; }
+      .footer { align-items:start; flex-direction:column; }
+      dialog { max-height:calc(100svh - 14px); margin:7px; }
+      .panel { padding:24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true">
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="24" />
+    </filter>
+  </svg>
+  <main class="hero">
+    <div class="brush blue"></div>
+    <div class="brush orange"></div>
+    <p class="brand">KUBUNI<span>.</span></p>
+    <div class="content">
+      <p class="eyebrow">A business institute for Africa's creative economy</p>
+      <h1>Coming <span>soon.</span></h1>
+    </div>
+    <div class="footer">
+      <span>Nairobi, Kenya</span>
+      <button class="more-button" type="button" data-open>Find out more ↗</button>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="more-title">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 id="more-title">Yes. You can find more about Kubuni and its founders here:</h2>
+        <button class="close" type="button" aria-label="Close" data-close>×</button>
+      </div>
+      <nav class="links" aria-label="Kubuni and founder links">
+        <a href="https://www.instagram.com/kubunibusiness.school/" target="_blank" rel="noreferrer"><small>01</small><span>Kubuni on Instagram</span><b>↗</b></a>
+        <a href="https://www.linkedin.com/company/kubunike/" target="_blank" rel="noreferrer"><small>02</small><span>Kubuni on LinkedIn</span><b>↗</b></a>
+        <a href="https://www.kubuni.africa/"><small>03</small><span>Kubuni website</span><b>↗</b></a>
+        <a href="https://alvasonguru.substack.com" target="_blank" rel="noreferrer"><small>04</small><span>Alvas Onguru's essays on Africa's creative economy, including pieces on Kubuni</span><b>↗</b></a>
+        <a href="https://onguru.africa" target="_blank" rel="noreferrer"><small>05</small><span>Alvas Onguru's website, where registration for the Kubuni launch seminar took place</span><b>↗</b></a>
+        <a href="https://www.linkedin.com/in/alvasonguru/" target="_blank" rel="noreferrer"><small>06</small><span>Alvas Onguru on LinkedIn</span><b>↗</b></a>
+        <a href="https://www.linkedin.com/in/eugene-ngugi-b1706624/" target="_blank" rel="noreferrer"><small>07</small><span>Eugene Ngugi on LinkedIn, including posts on Kubuni's launch seminar, The Business of Creativity</span><b>↗</b></a>
+      </nav>
+    </div>
+  </dialog>
+
+  <script>
+    const dialog = document.querySelector("dialog");
+    document.querySelector("[data-open]").addEventListener("click", () => dialog.showModal());
+    document.querySelector("[data-close]").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  </script>
+</body>
+</html>
